@@ -11,7 +11,7 @@ requires-python = ">=3.12,<4"
 license = "MIT"
 dependencies = [
     "Unidecode>=1.4.0,<2",
-    "loguru>=0.7.3,<0.8",
+    "loguru>=0.7.3,<0.9",
     "babel>=2.17.0,<3",
 ]
 
