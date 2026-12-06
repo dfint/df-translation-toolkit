@@ -108,7 +108,7 @@ wheels = [
 
 [[package]]
 name = "df-translation-toolkit"
-version = "0.13.0"
+version = "0.14.0"
 source = { editable = "../" }
 dependencies = [
     { name = "babel" },
@@ -119,7 +119,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "babel", specifier = ">=2.17.0,<3" },
-    { name = "loguru", specifier = ">=0.7.3,<0.8" },
+    { name = "loguru", specifier = ">=0.7.3,<0.9" },
     { name = "unidecode", specifier = ">=1.4.0,<2" },
 ]
 
