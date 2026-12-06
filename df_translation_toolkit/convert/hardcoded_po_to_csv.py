@@ -20,10 +20,11 @@ def prepare_dictionary(
     for original_string, translation in dictionary:
         if original_string and translation and translation != original_string:
             if preserve_spaces:
-                problems = validate_spaces(original_string, translation)
+                cleaned_translation = re.sub(r"\S+", lambda match: cleanup_string(match[0]), translation)
+                problems = validate_spaces(original_string, cleaned_translation)
                 if problems:
                     logger.warning("\n{}", ProblemInfo(original_string, translation, problems))
-                yield original_string, re.sub(r"\S+", lambda match: cleanup_string(match[0]), translation)
+                yield original_string, cleaned_translation
             else:
                 yield original_string, cleanup_string(fix_spaces(original_string, translation))
 

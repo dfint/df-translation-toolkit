@@ -1,13 +1,26 @@
 import csv
 from io import StringIO
 
+import pytest
 from loguru import logger
 
 from df_translation_toolkit.convert.hardcoded_po_to_csv import convert
 
 
-def test_convert_preserves_spaces_and_warns() -> None:
-    po_file = StringIO('msgid " Original "\nmsgstr "Translation"\n')
+@pytest.mark.parametrize(
+    "original, translation, expected_translation, expected_warnings",
+    [
+        (" Original ", "Translation", "Translation", ["Leading whitespace differs", "Trailing whitespace differs"]),
+        ("Original", "\u200b Translation", " Translation", ["Leading whitespace differs"]),
+    ],
+)
+def test_convert_preserves_spaces_and_warns(
+    original: str,
+    translation: str,
+    expected_translation: str,
+    expected_warnings: list[str],
+) -> None:
+    po_file = StringIO(f'msgid "{original}"\nmsgstr "{translation}"\n')
     csv_file = StringIO()
     warnings: list[str] = []
     sink = logger.add(warnings.append, level="WARNING")
@@ -17,7 +30,7 @@ def test_convert_preserves_spaces_and_warns() -> None:
         logger.remove(sink)
 
     csv_file.seek(0)
-    assert list(csv.reader(csv_file)) == [[" Original ", "Translation"]]
+    assert list(csv.reader(csv_file)) == [[original, expected_translation]]
     assert len(warnings) == 1
-    assert "Leading whitespace differs" in warnings[0]
-    assert "Trailing whitespace differs" in warnings[0]
+    for warning in expected_warnings:
+        assert warning in warnings[0]
