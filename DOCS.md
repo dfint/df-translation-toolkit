@@ -38,6 +38,7 @@ $ uv run --project cli convert hardcoded_to_csv [OPTIONS] PO_FILE CSV_FILE ENCOD
 **Options**:
 
 * `--preserve-spaces` skips leading and trailing space corrections and warns about spacing differences after Unicode cleanup. Unicode cleanup still runs, including conversion of non-breaking and ideographic spaces to ordinary spaces.
+* `--errors-file-path PATH` writes the diagnostics collected during conversion to a UTF-8 file.
 * `--help`: Show this message and exit.
 
 ## `create_pot`
