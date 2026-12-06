@@ -8,7 +8,8 @@ from loguru import logger
 from df_translation_toolkit.utils import csv_utils
 from df_translation_toolkit.utils.fix_translated_strings import cleanup_string, fix_spaces
 from df_translation_toolkit.utils.po_utils import simple_read_po
-from df_translation_toolkit.validation.validation_models import ProblemInfo, ProblemSeverity, ValidationProblem
+from df_translation_toolkit.validation.validate_general import validate_spaces
+from df_translation_toolkit.validation.validation_models import ProblemInfo
 
 
 def prepare_dictionary(
@@ -18,20 +19,13 @@ def prepare_dictionary(
 ) -> Iterable[tuple[str, str]]:
     for original_string, translation in dictionary:
         if original_string and translation and translation != original_string:
-            fixed_translation = fix_spaces(original_string, translation)
             if preserve_spaces:
-                problems = []
-                if re.findall(r"^\s*", original_string) != re.findall(r"^\s*", translation):
-                    problems.append(ValidationProblem("Leading whitespace differs", ProblemSeverity.WARNING))
-                if re.findall(r"\s*\Z", original_string) != re.findall(r"\s*\Z", translation):
-                    problems.append(ValidationProblem("Trailing whitespace differs", ProblemSeverity.WARNING))
-                if not problems and fixed_translation != translation:
-                    problems.append(ValidationProblem("Spaces before leading punctuation", ProblemSeverity.WARNING))
+                problems = validate_spaces(original_string, translation)
                 if problems:
                     logger.warning("\n{}", ProblemInfo(original_string, translation, problems))
                 yield original_string, re.sub(r"\S+", lambda match: cleanup_string(match[0]), translation)
             else:
-                yield original_string, cleanup_string(fixed_translation)
+                yield original_string, cleanup_string(fix_spaces(original_string, translation))
 
 
 def convert(po_file: TextIO, csv_file: TextIO, *, preserve_spaces: bool = False) -> None:
