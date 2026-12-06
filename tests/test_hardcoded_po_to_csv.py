@@ -12,6 +12,7 @@ from df_translation_toolkit.convert.hardcoded_po_to_csv import convert
     [
         (" Original ", "Translation", "Translation", ["Leading whitespace differs", "Trailing whitespace differs"]),
         ("Original", "\u200b Translation", " Translation", ["Leading whitespace differs"]),
+        (" Original ", " .Translation\u00a0text ", " .Translation\u00a0text ", ["Spaces before leading punctuation"]),
     ],
 )
 def test_convert_preserves_spaces_and_warns(

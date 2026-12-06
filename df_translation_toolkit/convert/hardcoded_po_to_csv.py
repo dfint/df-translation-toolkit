@@ -20,6 +20,7 @@ def prepare_dictionary(
     for original_string, translation in dictionary:
         if original_string and translation and translation != original_string:
             if preserve_spaces:
+                # Clean only non-whitespace runs so Unicode spaces keep their original form.
                 cleaned_translation = re.sub(r"\S+", lambda match: cleanup_string(match[0]), translation)
                 problems = validate_spaces(original_string, cleaned_translation)
                 if problems:
