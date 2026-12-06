@@ -33,3 +33,4 @@ jobs:
             dist/*.tar.gz
           tag_name: ${{ steps.build.outputs.version }}
           draft: true
+          generate_release_notes: true
