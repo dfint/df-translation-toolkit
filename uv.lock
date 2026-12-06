@@ -296,7 +296,7 @@ wheels = [
 
 [[package]]
 name = "df-translation-toolkit"
-version = "0.14.1"
+version = "0.15.0"
 source = { editable = "." }
 dependencies = [
     { name = "babel" },
