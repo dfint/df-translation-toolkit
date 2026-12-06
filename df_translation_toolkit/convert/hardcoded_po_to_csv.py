@@ -1,4 +1,3 @@
-import re
 from collections.abc import Iterable
 from pathlib import Path
 from typing import TextIO
@@ -19,15 +18,14 @@ def prepare_dictionary(
 ) -> Iterable[tuple[str, str]]:
     for original_string, translation in dictionary:
         if original_string and translation and translation != original_string:
+            spaced_translation = translation if preserve_spaces else fix_spaces(original_string, translation)
+            cleaned_translation = cleanup_string(spaced_translation)
             if preserve_spaces:
-                # Clean only non-whitespace runs so Unicode spaces keep their original form.
-                cleaned_translation = re.sub(r"\S+", lambda match: cleanup_string(match[0]), translation)
                 problems = validate_spaces(original_string, cleaned_translation)
                 if problems:
                     logger.warning("\n{}", ProblemInfo(original_string, translation, problems))
-                yield original_string, cleaned_translation
-            else:
-                yield original_string, cleanup_string(fix_spaces(original_string, translation))
+
+            yield original_string, cleaned_translation
 
 
 def convert(po_file: TextIO, csv_file: TextIO, *, preserve_spaces: bool = False) -> None:
