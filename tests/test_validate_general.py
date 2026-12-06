@@ -7,7 +7,11 @@ from df_translation_toolkit.validation.validation_models import ProblemSeverity,
 @pytest.mark.parametrize(
     "original, translation, expected_messages",
     [
+        ("Original", "Translation", []),
+        (" Original", " Translation", []),
+        ("Original  ", "Translation  ", []),
         (" Original ", " Translation ", []),
+        (".Original text", ".Translated  text", []),
         (" Original ", "Translation", ["Leading whitespace differs", "Trailing whitespace differs"]),
         (" Original", " .Translation", ["Spaces before leading punctuation"]),
     ],
