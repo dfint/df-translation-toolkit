@@ -23,6 +23,10 @@ uv run --project cli convert hardcoded_to_csv hardcoded_steam.po dfint_dictionar
 ```
 
 ```bash
+uv run --project cli convert clean_po hardcoded_steam.po hardcoded_steam.cleaned.po
+```
+
+```bash
 uv run --project cli create_pot from_steam_text "./Dwarf Fortress/data/vanilla" ./pot_files/
 ```
 
