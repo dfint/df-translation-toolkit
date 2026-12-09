@@ -187,6 +187,7 @@ forbidden_starts = {
     "Stockpile,",
     "String:",
     "Trainer:",
+    "UTF",
     "Unitjob,",
     "Unitview,",
     "Unrecognized ",
@@ -196,11 +197,14 @@ forbidden_starts = {
     "World Generation:",
     "World Param:",
     "World:",
+    "data/",
+    "event:/",
     "ill-sized",
     "incorrect ",
     "invalid ",
     "old save:",
     "unknown",
+    "utf",
     "vector",
 }
 

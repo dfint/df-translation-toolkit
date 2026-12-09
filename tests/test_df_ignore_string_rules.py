@@ -109,6 +109,13 @@ import df_translation_toolkit.utils.df_ignore_string_rules as rules
         (rules.all_ignore_rules, "she", False),
         (rules.all_ignore_rules, "/N", False),
         (rules.all_ignore_rules, "UNUSED_15_08", True),
+        (rules.ignore_starts, "UTF-8", True),
+        (rules.ignore_starts, "UTF-16LE", True),
+        (rules.ignore_starts, "utf8", True),
+        (rules.ignore_starts, "Utf-8", False),
+        (rules.ignore_starts, "event:/Ambiance/Surroundings/Combat", True),
+        (rules.ignore_starts, "event:/Ambiance/Dynamic/Global Ambience/Global Surroundings/River", True),
+        (rules.ignore_starts, "data/sound/audio/banks/Desktop/", True),
     ],
 )
 def test_ignore_rules(rule: Callable[[str], bool], string: str, ignore: bool) -> None:  # noqa: FBT001
