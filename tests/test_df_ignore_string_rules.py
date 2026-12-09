@@ -127,6 +127,7 @@ import df_translation_toolkit.utils.df_ignore_string_rules as rules
         (rules.ignore_starts, "bool flag", True),
         (rules.ignore_starts, "void func()", True),
         (rules.ignore_by_blacklisted_substrings, "int (__cdecl *)(void)", True),
+        (rules.ignore_by_blacklisted_substrings, "FMOD studio init", True),
     ],
 )
 def test_ignore_rules(rule: Callable[[str], bool], string: str, ignore: bool) -> None:  # noqa: FBT001
