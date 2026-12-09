@@ -206,6 +206,7 @@ forbidden_starts = {
     "incorrect ",
     "invalid ",
     "old save:",
+    "parameter:/",
     "unknown",
     "utf",
     "vector",
