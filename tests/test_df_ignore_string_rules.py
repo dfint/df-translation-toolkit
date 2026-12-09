@@ -121,6 +121,8 @@ import df_translation_toolkit.utils.df_ignore_string_rules as rules
         (rules.ignore_by_blacklist_full_string, "strstr", True),
         (rules.ignore_by_blacklist_full_string, "log10f", True),
         (rules.ignore_by_blacklist_full_string, "terminate", True),
+        (rules.ignore_starts, "bus:/Master/SFX", True),
+        (rules.ignore_starts, "const char *", True),
     ],
 )
 def test_ignore_rules(rule: Callable[[str], bool], string: str, ignore: bool) -> None:  # noqa: FBT001

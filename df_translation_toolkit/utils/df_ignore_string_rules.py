@@ -198,6 +198,8 @@ forbidden_starts = {
     "World Param:",
     "World:",
     "_",
+    "bus:/",
+    "const ",
     "data/",
     "event:/",
     "ill-sized",
