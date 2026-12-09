@@ -198,6 +198,7 @@ forbidden_starts = {
     "World Param:",
     "World:",
     "_",
+    "bool ",
     "bus:/",
     "const ",
     "data/",
@@ -210,6 +211,7 @@ forbidden_starts = {
     "unknown",
     "utf",
     "vector",
+    "void ",
 }
 
 
