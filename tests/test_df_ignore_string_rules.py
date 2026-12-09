@@ -116,6 +116,11 @@ import df_translation_toolkit.utils.df_ignore_string_rules as rules
         (rules.ignore_starts, "event:/Ambiance/Surroundings/Combat", True),
         (rules.ignore_starts, "event:/Ambiance/Dynamic/Global Ambience/Global Surroundings/River", True),
         (rules.ignore_starts, "data/sound/audio/banks/Desktop/", True),
+        (rules.ignore_starts, "_time64", True),
+        (rules.ignore_starts, "_exit", True),
+        (rules.ignore_by_blacklist_full_string, "strstr", True),
+        (rules.ignore_by_blacklist_full_string, "log10f", True),
+        (rules.ignore_by_blacklist_full_string, "terminate", True),
     ],
 )
 def test_ignore_rules(rule: Callable[[str], bool], string: str, ignore: bool) -> None:  # noqa: FBT001
