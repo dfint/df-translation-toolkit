@@ -13,7 +13,7 @@ def extract_from_file(base_path: Path, file_name: Path, source_encoding: str) ->
             yield item
 
 
-SKIP_FILES = {"language.lua"}
+SKIP_FILES = {"language.lua", "generators.lua"}
 
 
 def extract_translatables_batch(
