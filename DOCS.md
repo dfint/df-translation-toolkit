@@ -16,8 +16,25 @@ $ uv run --project cli convert [OPTIONS] COMMAND [ARGS]...
 
 **Commands**:
 
+* `find_encoding`
 * `hardcoded_to_csv`
 * `objects_to_csv`
+
+### `convert find_encoding`
+
+Compare encodings before exporting a UTF-8 PO file with `hardcoded_to_csv`.
+
+```console
+$ uv run --project cli convert find_encoding hardcoded_steam.po cp437 cp1251
+```
+
+Omit the encoding names to compare `cp437`, `cp850`, `cp852`, `cp857`, `cp866`,
+`cp1251` and `latin3`. The command checks both the original and the cleaned
+translation in each row that would be exported. It does not write a CSV.
+
+The encoding with the fewest unencodable characters comes first. Repeated
+characters count each time, and ties keep the input order. A zero means the
+sample needs no replacements, not that the game or font supports the encoding.
 
 ### `convert hardcoded_to_csv`
 

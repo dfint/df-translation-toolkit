@@ -18,6 +18,12 @@ Run CLI commands from the repository root with `uv run --project cli <command>`.
 
 ## Usage examples
 
+Compare encodings for a translated PO file before exporting it:
+
+```bash
+uv run --project cli convert find_encoding hardcoded_steam.po
+```
+
 ```bash
 uv run --project cli convert hardcoded_to_csv hardcoded_steam.po dfint_dictionary.csv cp1251
 ```
