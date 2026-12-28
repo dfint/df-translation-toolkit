@@ -37,6 +37,12 @@ def test_default_encodings_include_a_lossless_match() -> None:
     assert results["cp437"] == len("Привет")
 
 
+def test_rank_encodings_preserves_multicodepoint_sequences() -> None:
+    # Big5-HKSCS can encode the combining macron only as part of this pair.
+    po = StringIO('msgid "\u00ca\u0304"\nmsgstr "Text"\n')
+    assert rank_encodings(po, ["big5hkscs", "latin1"]) == [("big5hkscs", 0), ("latin1", 1)]
+
+
 def test_no_exportable_translations() -> None:
     with pytest.raises(ValueError, match="No translations"):
         rank_encodings(StringIO('msgid "Test"\nmsgstr ""\n'))
