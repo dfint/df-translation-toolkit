@@ -55,6 +55,8 @@ import df_translation_toolkit.utils.df_ignore_string_rules as rules
         (rules.ignore_paths, "data/init/interface.txt", True),
         (rules.ignore_paths, "objects/b_detail_plan_*.txt", True),
         (rules.ignore_paths, "/Resting", False),
+        (rules.ignore_paths, "/buckler", False),
+        (rules.all_ignore_rules, "/buckler", False),
         (rules.ignore_paths, "Upright Spear/Spike", False),
         (rules.ignore_paths, "Track/Ramp (NW)", False),
         (rules.ignore_paths, "Unknown Body Group/Relation Token(s): ", False),
