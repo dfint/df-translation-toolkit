@@ -62,8 +62,14 @@ def ignore_square_brackets(string: str) -> bool:
     return not any(is_translatable(part) or part in square_brackets_exceptions for part in parts)
 
 
+ignore_paths_exceptions = {"/buckler"}
+
+
 @rules.register
 def ignore_paths(string: str) -> bool:
+    if string in ignore_paths_exceptions:
+        return False
+
     if re.search(r"\.[a-z]{3}", string):
         return True
 
