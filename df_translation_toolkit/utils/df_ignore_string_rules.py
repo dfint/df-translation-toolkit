@@ -412,6 +412,7 @@ blacklist_full_string = {
     "string too long",
     "strncmp",
     "strpbrk",
+    "stia",
     "strstr",
     "strtof",
     "strtoul",

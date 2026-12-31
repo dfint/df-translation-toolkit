@@ -121,6 +121,7 @@ import df_translation_toolkit.utils.df_ignore_string_rules as rules
         (rules.ignore_starts, "_something", False),
         (rules.ignore_by_blacklist_full_string, "_time64", True),
         (rules.ignore_by_blacklist_full_string, "_exit", True),
+        (rules.ignore_by_blacklist_full_string, "stia", True),
         (rules.ignore_by_blacklist_full_string, "strstr", True),
         (rules.ignore_by_blacklist_full_string, "log10f", True),
         (rules.ignore_by_blacklist_full_string, "terminate", True),
