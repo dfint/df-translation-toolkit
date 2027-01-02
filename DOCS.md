@@ -112,5 +112,3 @@ $ uv run --project cli create_pot from_string_dump [OPTIONS] SOURCE_FILE DESTINA
 
 * `--no-ignore / --no-no-ignore`: [default: no-no-ignore]
 * `--help`: Show this message and exit.
-
-Run `uv run --project cli translate --help` for command options.
