@@ -1,9 +1,5 @@
-from collections.abc import Iterable, Iterator
-from typing import BinaryIO, TextIO
+from collections.abc import Iterator
 
-from babel.messages.catalog import Catalog, Message
-from babel.messages.mofile import write_mo
-from babel.messages.pofile import read_po
 from loguru import logger
 
 from df_translation_toolkit.parse.parse_raws import join_tag, split_tag
@@ -52,20 +48,3 @@ def translate_tag_string(
         return None
 
     return cleanup_string(translation)
-
-
-def prepare_translation_messages(catalog: Catalog, diagnostics: Diagnostics | None = None) -> Iterable[Message]:
-    for message in catalog:
-        translation = translate_tag_string(str(message.id), str(message.string), diagnostics=diagnostics)
-        if translation:
-            yield Message(id=message.id, context=message.context, string=translation)
-
-
-def convert(po_file: TextIO, mo_file: BinaryIO, diagnostics: Diagnostics | None = None) -> None:
-    input_catalog = read_po(po_file)
-    output_catalog = Catalog()
-
-    for message in prepare_translation_messages(input_catalog, diagnostics):
-        output_catalog.add(id=message.id, context=message.context, string=message.string)
-
-    write_mo(mo_file, output_catalog)

@@ -1,14 +1,20 @@
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
 from loguru import logger
 
-from df_translation_toolkit.create_pot.from_raw_objects import extract_from_raw_file
-from df_translation_toolkit.parse.parse_raws import split_tag, tokenize_raw_file
+from df_translation_toolkit.parse.parse_raws import extract_translatables_from_raws, split_tag, tokenize_raw_file
 from df_translation_toolkit.parse.parse_text_set import extract_from_vanilla_text
 from df_translation_toolkit.utils.po_utils import TranslationItem, save_pot
+
+
+def extract_from_raw_file(file_name: Path, source_encoding: str) -> Iterator[TranslationItem]:
+    with file_name.open(encoding=source_encoding) as file:
+        for item in extract_translatables_from_raws(file):
+            item.source_file = file_name.name
+            yield item
 
 
 def traverse_vanilla_directories(vanilla_path: Path) -> Iterable[Path]:
