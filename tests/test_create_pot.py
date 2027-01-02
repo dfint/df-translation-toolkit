@@ -4,27 +4,8 @@ from pathlib import Path
 import pytest
 from babel.messages.pofile import read_po
 
-from df_translation_toolkit.create_pot import from_raw_objects, from_speech, from_steam_text, from_string_dump
+from df_translation_toolkit.create_pot import from_speech, from_steam_text, from_string_dump
 from df_translation_toolkit.parse.parse_text_set import extract_from_vanilla_text, skip_text_set_header
-
-
-def test_from_raw_objects_creates_pot_and_skips_language_files(tmp_path: Path) -> None:
-    (tmp_path / "creature_standard.txt").write_text(
-        "creature_standard\n[OBJECT:CREATURE]\n[CREATURE:DWARF]\n[NAME:dwarf:dwarves:dwarven]\n",
-        encoding="cp437",
-    )
-    (tmp_path / "language_SYM.txt").write_text(
-        "language_SYM\n[OBJECT:LANGUAGE]\n[WORD:TEST]\n",
-        encoding="cp437",
-    )
-
-    pot_stream = io.BytesIO()
-    from_raw_objects.main(tmp_path, pot_stream)
-
-    pot_stream.seek(0)
-    catalog = read_po(pot_stream)
-    ids = {str(message.id) for message in catalog if message.id}
-    assert ids == {"[NAME:dwarf:dwarves:dwarven]"}
 
 
 def test_from_speech_extracts_non_empty_lines(tmp_path: Path) -> None:

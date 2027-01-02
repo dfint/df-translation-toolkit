@@ -75,7 +75,6 @@ $ uv run --project cli create_pot [OPTIONS] COMMAND [ARGS]...
 * `from_steam_text`
 * `from_string_dump`
 * `from_lua`
-* `from_raw_objects`
 * `from_speech`
 
 ### `create_pot from_steam_text`
@@ -113,9 +112,3 @@ $ uv run --project cli create_pot from_string_dump [OPTIONS] SOURCE_FILE DESTINA
 
 * `--no-ignore / --no-no-ignore`: [default: no-no-ignore]
 * `--help`: Show this message and exit.
-
-## Other command group
-
-* `translate`: `plain_text` and `raws`
-
-Run `uv run --project cli translate --help` for command options.
